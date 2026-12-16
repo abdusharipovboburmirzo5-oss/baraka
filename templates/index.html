@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baraka — ortib qolgan ovqatni kerakli odamga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12183A; --cobalt:#1D3F9E; --turq:#19A7A1; --pom:#D1304F; --saffron:#F2B230;
+  --glaze:#F4F7FB; --white:#fff; --line:#DBE3F0; --muted:#5A6385;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Onest','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--glaze);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Zellij tasmasi: Rishton kulolchiligidan ilhomlangan plitka naqshi */
+.zellij{height:28px;background:
+  radial-gradient(circle at 50% 50%,var(--saffron) 0 4px,transparent 5px),
+  conic-gradient(from 45deg,var(--cobalt) 0 25%,var(--turq) 0 50%,var(--cobalt) 0 75%,var(--turq) 0);
+  background-size:28px 28px}
+
+header.top{background:var(--white);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px/1 var(--display);text-decoration:none;color:var(--cobalt)}
+.logo i{width:30px;height:30px;border-radius:8px;display:block;background:
+  radial-gradient(circle,var(--saffron) 0 3px,transparent 4px),
+  conic-gradient(from 45deg,var(--cobalt) 0 25%,var(--turq) 0 50%,var(--cobalt) 0 75%,var(--turq) 0);background-size:15px 15px}
+nav.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.who{font-weight:600;color:var(--muted)}
+
+.btn{font:600 15px var(--body);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;transition:transform .12s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--cobalt);color:#fff}.btn.primary:hover{background:#17338a}
+.btn.warm{background:var(--saffron);color:var(--ink)}.btn.warm:hover{background:#e4a41f}
+.btn.ghost{background:transparent;color:var(--cobalt);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--cobalt)}
+.btn.danger{background:transparent;color:var(--pom);box-shadow:inset 0 0 0 2px #f1c4cd}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Hero */
+.hero{padding:56px 0 48px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+h1{font:800 clamp(36px,5.6vw,64px)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 20px;max-width:14ch}
+.lead{font-size:19px;max-width:46ch;color:#2b3358;margin:0 0 28px}
+.fact{font-size:14px;color:var(--muted);margin-top:22px;max-width:50ch;border-left:4px solid var(--saffron);padding-left:12px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:18px 4px 18px 4px;padding:20px 18px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.tile b{font:800 clamp(34px,4.4vw,48px)/1 var(--display);display:block}
+.tile span{font-size:14px;opacity:.95}
+.tile:nth-child(1){background:var(--cobalt)}
+.tile:nth-child(2){background:var(--turq);border-radius:4px 18px 4px 18px}
+.tile:nth-child(3){background:var(--pom);border-radius:4px 18px 4px 18px}
+.tile:nth-child(4){background:var(--ink)}
+.tile::after{content:"";position:absolute;top:-22px;right:-22px;width:72px;height:72px;border-radius:50%;
+  background:radial-gradient(circle,var(--saffron) 0 6px,transparent 7px),rgba(255,255,255,.12)}
+
+/* Elon bo'limi */
+section{padding:44px 0}
+h2{font:700 clamp(26px,3.4vw,36px)/1.15 var(--display);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font:600 15px var(--body);background:transparent;border:0;border-bottom:3px solid transparent;padding:8px 4px;margin-right:18px;cursor:pointer;color:var(--muted)}
+.tab[aria-selected=true]{color:var(--cobalt);border-color:var(--cobalt)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{font:500 14px var(--body);border:0;background:var(--white);color:var(--ink);padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+input,select,textarea{font:400 16px var(--body);border:1px solid var(--line);background:var(--white);border-radius:10px;padding:10px 12px;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--cobalt);outline:3px solid #cfd9f5}
+.search{max-width:260px;margin-left:auto}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .strip{height:8px;background:var(--cobalt)}
+.card[data-cat=bread] .strip{background:var(--saffron)}
+.card[data-cat=meal] .strip{background:var(--pom)}
+.card[data-cat=produce] .strip{background:var(--turq)}
+.card[data-cat=dairy] .strip{background:#8aa0d6}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font:700 20px/1.2 var(--display);margin:0}
+.meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;color:var(--muted)}
+.portions{font:800 28px/1 var(--display);color:var(--cobalt)}
+.portions small{font:500 13px var(--body);color:var(--muted);margin-left:4px}
+.place{font-size:15px}
+.time{font-size:14px;font-weight:600;color:var(--turq)}
+.time.urgent{color:var(--pom)}
+.time.gone{color:var(--muted)}
+.contact{background:#EAF7F6;border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#e8edf8;color:var(--cobalt);align-self:flex-start}
+.badge.reserved{background:#fdf0d2;color:#8a5b00}
+.badge.collected{background:#dff3ef;color:#0b6b66}
+.badge.expired{background:#eee;color:#666}
+.card .foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--white);border:2px dashed var(--line);border-radius:16px}
+.empty p{margin:0 0 14px;color:var(--muted)}
+
+/* Qanday ishlaydi */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;counter-reset:s}
+.step{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cobalt);color:#fff;font:800 18px var(--display);margin-bottom:12px}
+.step h3{font:700 19px var(--display);margin:0 0 6px}
+.step p{margin:0;color:#2b3358}
+
+footer{background:var(--ink);color:#c9d0ee;padding:28px 0;font-size:14px}
+footer a{color:#fff}
+
+/* Dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(460px,92vw);box-shadow:0 20px 60px rgba(18,24,58,.35)}
+dialog::backdrop{background:rgba(18,24,58,.55)}
+dialog form{padding:24px;display:grid;gap:14px}
+dialog h3{font:800 24px var(--display);margin:0}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--pom);font-size:14px;font-weight:600;min-height:1.2em}
+.dlg-actions{display:flex;gap:10px;justify-content:flex-end}
+.swap{background:none;border:0;color:var(--cobalt);font:600 14px var(--body);cursor:pointer;text-decoration:underline;padding:0}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:50;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+#toast.bad{background:var(--pom)}
+
+@media (max-width:860px){
+  .hero .grid{grid-template-columns:1fr;gap:32px}
+  .steps{grid-template-columns:1fr}
+  .search{margin-left:0;max-width:none;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="/"><i aria-hidden="true"></i>Baraka</a>
+    <nav class="actions" id="nav"></nav>
+  </div>
+  <div class="zellij" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:56px">
+  <div class="wrap grid">
+    <div>
+      <h1>Ortib qolgan ovqat kimgadir kechki ovqat boʻlsin</h1>
+      <p class="lead">Oshxona, nonvoyxona yoki oilangizda ortib qolgan ovqatni eʼlon qiling. Yaqin atrofdagi kerakli odam band qilib, olib ketadi.</p>
+      <div class="cta-row">
+        <button class="btn primary" id="ctaShare">Ovqat ulashish</button>
+        <a class="btn ghost" href="#offers" style="text-decoration:none;display:inline-block">Ovqat topish</a>
+      </div>
+      <p class="fact">Dunyoda ishlab chiqarilgan oziq-ovqatning taxminan uchdan bir qismi isrof boʻladi, shu bilan birga millionlab odam och qoladi (FAO maʼlumoti).</p>
+    </div>
+    <div class="tiles" aria-live="polite">
+      <div class="tile"><b id="sMeals">0</b><span>porsiya isrofdan qutqarildi</span></div>
+      <div class="tile"><b id="sCo2">0</b><span>kg CO₂ tejaldi (taxminan)</span></div>
+      <div class="tile"><b id="sActive">0</b><span>eʼlon hozir mavjud</span></div>
+      <div class="tile"><b id="sDonors">0</b><span>ulashuvchi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="offers" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Hozir olib ketsa boʻladigan ovqatlar</h2>
+    <p class="sub">Vaqti tugashi yaqin eʼlonlar roʻyxat boshida turadi.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-view="all">Barcha eʼlonlar</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="mine" id="tabMine" hidden>Mening eʼlonlarim</button>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip" aria-pressed="true" data-cat="">Hammasi</button>
+      <button class="chip" aria-pressed="false" data-cat="bread">Non va pishiriq</button>
+      <button class="chip" aria-pressed="false" data-cat="meal">Tayyor ovqat</button>
+      <button class="chip" aria-pressed="false" data-cat="produce">Meva va sabzavot</button>
+      <button class="chip" aria-pressed="false" data-cat="dairy">Sut mahsulotlari</button>
+      <input class="search" id="q" type="search" placeholder="Nom, shahar yoki manzil" aria-label="Qidirish">
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Qanday ishlaydi</h2>
+    <div class="steps">
+      <div class="step"><h3>Eʼlon qiling</h3><p>Nima, qancha porsiya va qachongacha olib ketish mumkinligini yozing.</p></div>
+      <div class="step"><h3>Band qilinadi</h3><p>Kerakli odam eʼlonni band qiladi va sizning aloqa maʼlumotingizni koʻradi.</p></div>
+      <div class="step"><h3>Olib ketiladi</h3><p>Ovqat qoʻlma-qoʻl topshiriladi, siz esa “Olib ketildi” deb belgilaysiz.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Baraka — oziq-ovqat isrofgarchiligiga qarshi ochiq loyiha. API hujjati: <a href="/api/">/api/</a></div>
+</footer>
+
+<!-- Kirish / roʻyxatdan oʻtish -->
+<dialog id="authDlg">
+  <form id="authForm" method="dialog">
+    <h3 id="authTitle">Kirish</h3>
+    <label>Foydalanuvchi nomi<input name="username" required autocomplete="username"></label>
+    <label>Parol<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+    <div class="err" id="authErr" role="alert"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Bekor qilish</button>
+      <button class="btn primary" id="authSubmit">Kirish</button>
+    </div>
+    <button type="button" class="swap" id="authSwap">Hisobingiz yoʻqmi? Roʻyxatdan oʻting</button>
+  </form>
+</dialog>
+
+<!-- Yangi eʼlon -->
+<dialog id="shareDlg">
+  <form id="shareForm" method="dialog">
+    <h3>Ovqat ulashish</h3>
+    <label>Nima ulashmoqchisiz?<input name="title" required maxlength="120" placeholder="Masalan, issiq non"></label>
+    <div class="row">
+      <label>Turi
+        <select name="category">
+          <option value="meal">Tayyor ovqat</option><option value="bread">Non va pishiriq</option>
+          <option value="produce">Meva va sabzavot</option><option value="dairy">Sut mahsulotlari</option><option value="other">Boshqa</option>
+        </select></label>
+      <label>Porsiyalar soni<input name="portions" type="number" min="1" value="5" required></label>
+    </div>
+    <div class="row">
+      <label>Shahar<input name="city" list="cities" required value="Toshkent"></label>
+      <label>Manzil<input name="address" required placeholder="Tuman, koʻcha, uy"></label>
+    </div>
+    <datalist id="cities"><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Andijon</option><option>Namangan</option><option>Fargʻona</option><option>Qarshi</option><option>Nukus</option></datalist>
+    <div class="row">
+      <label>Olib ketish boshlanishi<input name="pickup_from" type="datetime-local" required></label>
+      <label>Olib ketish tugashi<input name="pickup_until" type="datetime-local" required></label>
+    </div>
+    <label>Aloqa (band qilgan kishiga koʻrinadi)<input name="contact" placeholder="Telefon yoki @telegram"></label>
+    <label>Izoh<textarea name="description" rows="2" placeholder="Masalan, idish olib keling"></textarea></label>
+    <div class="err" id="shareErr" role="alert"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Bekor qilish</button>
+      <button class="btn warm">Eʼlon qilish</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+const S = { token: localStorage.getItem('baraka_token'), user: localStorage.getItem('baraka_user'),
+            cat: '', q: '', view: 'all', mode: 'login' };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, { method = 'GET', body } = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (S.token) headers.Authorization = 'Token ' + S.token;
+  const r = await fetch('/api' + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const data = r.status === 204 ? null : await r.json().catch(() => null);
+  if (!r.ok) throw { status: r.status, data };
+  return data;
+}
+function errText(e) {
+  const d = e && e.data;
+  if (!d) return 'Aloqa xatosi. Internetni tekshirib, qayta urinib koʻring.';
+  if (d.detail) return d.detail;
+  return Object.values(d).flat().join(' ');
+}
+let toastTimer;
+function toast(msg, bad = false) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 3200);
+}
+
+/* Vaqt yordamchilari */
+const pad = n => String(n).padStart(2, '0');
+function fmt(iso) {
+  const d = new Date(iso), now = new Date();
+  const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  return d.toDateString() === now.toDateString() ? 'bugun ' + hm : pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + ' ' + hm;
+}
+function left(iso) {
+  const ms = new Date(iso) - new Date();
+  if (ms <= 0) return { text: 'Muddati tugagan', cls: 'gone' };
+  const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return { text: (h ? h + ' soat ' : '') + m + ' daqiqa qoldi', cls: ms < 36e5 ? 'urgent' : '' };
+}
+const localInput = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+
+/* Navigatsiya */
+function renderNav() {
+  const nav = $('#nav');
+  if (S.token) {
+    nav.innerHTML = `<span class="who">${esc(S.user)}</span>
+      <button class="btn warm" id="navShare">Ovqat ulashish</button>
+      <button class="btn ghost" id="navOut">Chiqish</button>`;
+    $('#navShare').onclick = openShare; $('#navOut').onclick = logout;
+  } else {
+    nav.innerHTML = `<button class="btn ghost" id="navIn">Kirish</button>
+      <button class="btn primary" id="navUp">Roʻyxatdan oʻtish</button>`;
+    $('#navIn').onclick = () => openAuth('login'); $('#navUp').onclick = () => openAuth('register');
+  }
+  $('#tabMine').hidden = !S.token;
+}
+
+/* Statistika */
+async function loadStats() {
+  try {
+    const s = await api('/stats/');
+    $('#sMeals').textContent = s.meals_saved.toLocaleString('ru-RU');
+    $('#sCo2').textContent = s.co2_kg_avoided.toLocaleString('ru-RU');
+    $('#sActive').textContent = s.active_offers;
+    $('#sDonors').textContent = s.donors;
+  } catch (e) {}
+}
+
+/* E'lonlar */
+function cardHtml(o) {
+  const t = left(o.pickup_until);
+  const stateLabel = { available: 'Mavjud', reserved: 'Band qilingan', collected: 'Olib ketilgan', expired: 'Muddati oʻtgan' }[o.state];
+  let foot = '';
+  if (S.view === 'mine') {
+    if (o.is_mine && o.state === 'reserved') foot += `<button class="btn primary" data-act="collect" data-id="${o.id}">Olib ketildi</button><button class="btn ghost" data-act="release" data-id="${o.id}">Bandni bekor qilish</button>`;
+    if (o.is_mine && (o.state === 'available' || o.state === 'expired')) foot += `<button class="btn danger" data-act="delete" data-id="${o.id}">Oʻchirish</button>`;
+    if (o.reserved_by_me && o.state === 'reserved') foot += `<button class="btn ghost" data-act="release" data-id="${o.id}">Bandni bekor qilish</button>`;
+  } else if (o.is_mine) {
+    foot = `<button class="btn ghost" disabled>Sizning eʼloningiz</button>`;
+  } else if (o.reserved_by_me) {
+    foot = `<button class="btn ghost" data-act="release" data-id="${o.id}">Bandni bekor qilish</button>`;
+  } else if (o.state === 'available') {
+    foot = `<button class="btn primary" data-act="claim" data-id="${o.id}">Band qilish</button>`;
+  } else {
+    foot = `<button class="btn ghost" disabled>${stateLabel}</button>`;
+  }
+  return `<article class="card" data-cat="${esc(o.category)}"><div class="strip"></div><div class="body">
+    <div class="meta"><span>${esc(o.category_label)}</span><span>${esc(o.donor_name)}</span></div>
+    <h3>${esc(o.title)}</h3>
+    <div class="portions">${o.portions}<small>porsiya</small></div>
+    <div class="place">${esc(o.city)}, ${esc(o.address)}</div>
+    <div class="time ${t.cls}">${fmt(o.pickup_from)} – ${fmt(o.pickup_until)} · ${t.text}</div>
+    ${o.description ? `<div class="place">${esc(o.description)}</div>` : ''}
+    ${o.contact && (o.reserved_by_me || o.is_mine) ? `<div class="contact">Aloqa: ${esc(o.contact)}</div>` : ''}
+    ${S.view === 'mine' || o.state !== 'available' ? `<span class="badge ${o.state}">${stateLabel}</span>` : ''}
+    <div class="foot">${foot}</div></div></article>`;
+}
+
+async function loadOffers() {
+  const list = $('#list');
+  const p = new URLSearchParams();
+  if (S.view === 'mine') p.set('mine', '1'); else p.set('ordering', 'pickup_until');
+  if (S.cat) p.set('category', S.cat);
+  if (S.q) p.set('search', S.q);
+  try {
+    const data = await api('/offers/?' + p);
+    const items = data.results;
+    list.innerHTML = items.length ? items.map(cardHtml).join('') :
+      `<div class="empty"><p>${S.view === 'mine' ? 'Sizda hali eʼlon yoki band qilingan ovqat yoʻq.' : 'Hozircha bu boʻyicha eʼlon yoʻq.'}</p>
+       <button class="btn warm" onclick="openShare()">Birinchi boʻlib ulashing</button></div>`;
+  } catch (e) {
+    if (e.status === 401) { logout(); return; }
+    list.innerHTML = `<div class="empty"><p>${esc(errText(e))}</p></div>`;
+  }
+}
+
+$('#list').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  if (!S.token) return openAuth('login');
+  const { act, id } = b.dataset; b.disabled = true;
+  try {
+    if (act === 'delete') await api(`/offers/${id}/`, { method: 'DELETE' });
+    else await api(`/offers/${id}/${act}/`, { method: 'POST' });
+    toast({ claim: 'Band qilindi. Aloqa maʼlumoti kartada koʻrinadi.', release: 'Band bekor qilindi.', collect: 'Rahmat! Olib ketildi deb belgilandi.', delete: 'Eʼlon oʻchirildi.' }[act]);
+    await Promise.all([loadOffers(), loadStats()]);
+  } catch (e) { toast(errText(e), true); b.disabled = false; loadOffers(); }
+});
+
+/* Filtrlar */
+$('#filters').addEventListener('click', ev => {
+  const c = ev.target.closest('.chip'); if (!c) return;
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  S.cat = c.dataset.cat; loadOffers();
+});
+let qTimer; $('#q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.q = e.target.value.trim(); loadOffers(); }, 300); });
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  S.view = t.dataset.view;
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  loadOffers();
+});
+
+/* Auth */
+function openAuth(mode) {
+  S.mode = mode; const reg = mode === 'register';
+  $('#authTitle').textContent = reg ? 'Roʻyxatdan oʻtish' : 'Kirish';
+  $('#authSubmit').textContent = reg ? 'Roʻyxatdan oʻtish' : 'Kirish';
+  $('#authSwap').textContent = reg ? 'Hisobingiz bormi? Kiring' : 'Hisobingiz yoʻqmi? Roʻyxatdan oʻting';
+  $('#authForm [name=password]').autocomplete = reg ? 'new-password' : 'current-password';
+  $('#authErr').textContent = ''; $('#authDlg').showModal();
+}
+$('#authSwap').onclick = () => openAuth(S.mode === 'login' ? 'register' : 'login');
+$('#authForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  try {
+    const r = await api(S.mode === 'register' ? '/register/' : '/login/', { method: 'POST', body: { username: f.get('username'), password: f.get('password') } });
+    S.token = r.token; S.user = r.username;
+    localStorage.setItem('baraka_token', S.token); localStorage.setItem('baraka_user', S.user);
+    $('#authDlg').close(); ev.target.reset(); renderNav(); loadOffers();
+    toast('Xush kelibsiz, ' + S.user + '!');
+  } catch (e) { $('#authErr').textContent = errText(e); }
+});
+function logout() {
+  S.token = S.user = null; localStorage.removeItem('baraka_token'); localStorage.removeItem('baraka_user');
+  S.view = 'all'; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.view === 'all'));
+  renderNav(); loadOffers();
+}
+
+/* Yangi e'lon */
+function openShare() {
+  if (!S.token) return openAuth('register');
+  const f = $('#shareForm'), now = new Date();
+  f.pickup_from.value = localInput(now);
+  f.pickup_until.value = localInput(new Date(now.getTime() + 3 * 36e5));
+  $('#shareErr').textContent = ''; $('#shareDlg').showModal();
+}
+$('#ctaShare').onclick = openShare;
+$('#shareForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = new FormData(ev.target), body = Object.fromEntries(f);
+  body.portions = Number(body.portions);
+  body.pickup_from = new Date(body.pickup_from).toISOString();
+  body.pickup_until = new Date(body.pickup_until).toISOString();
+  try {
+    await api('/offers/', { method: 'POST', body });
+    $('#shareDlg').close(); ev.target.reset(); toast('Eʼlon joylandi. Rahmat!');
+    await Promise.all([loadOffers(), loadStats()]);
+  } catch (e) { $('#shareErr').textContent = errText(e); }
+});
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+
+renderNav(); loadStats(); loadOffers();
+setInterval(() => { if (!document.querySelector('dialog[open]')) loadOffers(); }, 60000);
+</script>
+</body>
+</html>

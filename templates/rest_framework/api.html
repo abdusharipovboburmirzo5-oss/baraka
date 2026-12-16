@@ -1,0 +1,19 @@
+{% extends "rest_framework/base.html" %}
+{% block title %}Baraka API{% endblock %}
+{% block branding %}<a class="navbar-brand" href="/">Baraka API</a>{% endblock %}
+{% block style %}
+{{ block.super }}
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background:#F4F7FB; font-family:'Onest',system-ui,sans-serif; color:#12183A; }
+  .navbar-inverse { background:#12183A; border:0; border-bottom:4px solid #19A7A1; }
+  .navbar-inverse .navbar-brand { color:#fff; font-weight:700; }
+  .breadcrumb { background:#fff; border-radius:10px; }
+  .page-header h1 { font-weight:700; }
+  .well, .panel, .prettyprint { border-radius:12px; border-color:#dbe3f0; }
+  .btn-primary { background:#1D3F9E; border-color:#1D3F9E; border-radius:8px; }
+  .btn-success { background:#19A7A1; border-color:#19A7A1; border-radius:8px; }
+  .btn-danger  { background:#D1304F; border-color:#D1304F; border-radius:8px; }
+  .request-info, .response-info { border-radius:12px; }
+</style>
+{% endblock %}
